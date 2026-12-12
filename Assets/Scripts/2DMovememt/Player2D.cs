@@ -9,6 +9,11 @@ public class Player2D : MonoBehaviour
     [SerializeField] private float horizontalBounds = 9.5f;
     private InputAction moveInput;
 
+    public int bulletCount = 3;
+    public float bulletSpread = 10;
+    public GameObject bullet;
+    public Transform bulletSpawnPoint;
+
     public void ChangeHealth(int amount)
     {
         health += amount;
@@ -21,6 +26,12 @@ public class Player2D : MonoBehaviour
     void Start()
     {
         moveInput = InputSystem.actions.FindAction("Move");
+        float anglePerBullet = bulletSpread / (bulletCount-1);
+        float startAngle = -bulletSpread / 2;
+        for (int i = 0; i < bulletCount; i++)
+        {
+            Instantiate(bullet,bulletSpawnPoint.position, Quaternion.Euler(0,0, startAngle + i * anglePerBullet));
+        }
     }
 
     // Update is called once per frame

@@ -9,7 +9,7 @@ public class Collectable : MonoBehaviour
         Player2D player = other.GetComponent<Player2D>();
         if (player != null)
         {
-            player.points+=value;
+            //player.points+=value;
             Debug.Log("Add point");
             Destroy(gameObject);
         }
